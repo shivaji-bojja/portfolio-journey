@@ -82,10 +82,12 @@ const milestones: Milestone[] = [
   {
     id: "att-solution-architect",
     period: "2026–Present",
-    title: "Lead Solution Architect - Strategic Pricing",
+    title: "Lead Solution Architect – Strategic Pricing",
     org: "AT&T",
     location: "Plano, TX",
-    bullets: [],
+    bullets: [
+      "Lead enterprise pricing data products and AI-driven monetization capabilities, enabling scalable analytics and intelligent price optimization.",
+    ],
     tags: [],
     category: "Leadership & Pricing",
     icon: Briefcase,
@@ -93,9 +95,11 @@ const milestones: Milestone[] = [
   {
     id: "att-leadership-championship",
     period: "2026",
-    title: "Leadership Championship Pgm",
+    title: "Leadership Champions Program",
     org: "AT&T",
-    bullets: [],
+    bullets: [
+      "Advanced leadership capabilities through reflection, diverse perspectives, and exploration of AI's evolving role in how we work and lead.",
+    ],
     tags: [],
     category: "Education",
     icon: Award,
@@ -141,7 +145,7 @@ const milestones: Milestone[] = [
   {
     id: "mdp",
     period: "2021",
-    title: "MDP (Mgmt Dev Pgm)",
+    title: "MDP — Management Development Program",
     org: "AT&T",
     bullets: [
       "Selected for AT&T's premier corporate leadership track focusing on strategic executive alignment.",
