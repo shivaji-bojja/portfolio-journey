@@ -297,8 +297,9 @@ function ExecutiveJourney() {
             </h1>
             <div className="mt-6 h-px w-24" style={{ backgroundColor: GOLD }} />
             <p className="mt-8 max-w-2xl font-body text-base md:text-lg leading-[1.8] text-[#E2E8F0]">
-              A chronological path through executive product and pricing leadership — anchored by
-              decades of engineering, data, and analytics foundations.
+              A chronological path through product management leadership, enterprise digital
+              transformation, and digital and data product strategy — connecting pricing and
+              monetization with business growth and commercial impact.
             </p>
           </motion.div>
 

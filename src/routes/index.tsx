@@ -21,9 +21,11 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Shivaji Bojja — Portfolio & Product Sandbox" },
-      { name: "description", content: "Executive portfolio and product lab of Shivaji Bojja — product, AI, and digital transformation leadership." },
+      { name: "description", content: "Shivaji Bojja — Product Management & Technology Leader focused on digital and data products, monetization strategy, and Agentic AI." },
       { property: "og:title", content: "Shivaji Bojja — Portfolio & Product Sandbox" },
-      { property: "og:description", content: "Executive portfolio and product lab of Shivaji Bojja." },
+      { property: "og:description", content: "Product leadership, digital and data products, monetization strategy, and Agentic AI — the executive portfolio of Shivaji Bojja." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://shivajibojja.com/" },
     ],
     links: [{ rel: "canonical", href: "https://shivajibojja.com/" }],
@@ -58,10 +60,10 @@ export const Route = createFileRoute("/")({
 });
 
 const metrics = [
-  { value: "15+", label: "Years Experience" },
+  { value: "20+", label: "Years Experience" },
   { value: "4", label: "Industries" },
-  { value: "$100M+", label: "Revenue Impact" },
-  { value: "B2B + B2C", label: "Environments" },
+  { value: "$100M+", label: "Pricing Initiative" },
+  { value: "B2B + B2C", label: "Product Ecosystems" },
 ];
 
 const profileBadges = ["Dallas, TX", "B2B & B2C", "Global Industries"];
@@ -70,12 +72,12 @@ const expertise = [
   {
     icon: Brain,
     eyebrow: "STRATEGIC LEADERSHIP",
-    title: "Product & AI Strategy",
+    title: "Product Leadership & AI",
     bullets: [
       "Product Strategy",
       "Product Management Leadership",
-      "AI Strategy",
-      "Data Strategy",
+      "Agentic AI Strategy",
+      "Digital & Data Product Strategy",
     ],
   },
   {
@@ -84,7 +86,7 @@ const expertise = [
     title: "Digital Transformation",
     bullets: [
       "Business & Digital Transformation",
-      "Tech & AI-Enabled Solutions",
+      "Intelligent Platforms & Workflows",
       "Purpose-Driven Leadership",
     ],
   },
@@ -102,10 +104,10 @@ const expertise = [
   {
     icon: TrendingUp,
     eyebrow: "VALUE CREATION",
-    title: "Outcomes & Governance",
+    title: "Monetization & Governance",
     bullets: [
       "Price Optimization",
-      "Data Insights",
+      "Monetization Strategy",
       "B2C & B2B Solutions",
       "AI & Data Governance",
     ],
@@ -138,23 +140,23 @@ function Index() {
                   </h2>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif tracking-tight text-zinc-100 leading-tight">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-serif tracking-tight text-zinc-100 leading-tight">
                   Architecting intelligence.
                   <br />
-                  Delivering velocity.
+                  Building digital products.
                   <br />
-                  <span className="italic font-serif text-amber-500/90">Driving growth.</span>
+                  <span className="italic font-serif text-amber-500/90">Driving monetization.</span>
                 </h1>
 
                 <div className="space-y-3 text-zinc-400 text-base md:text-lg leading-relaxed font-body">
                   <p>
-                    Product & Technology Leader focused on <span className="font-bold text-zinc-200">AI-enabled transformation, digital innovation, and growth</span> across Retail, E-commerce, Telecom, and Supply Chain.
+                    Product Management & Technology Leader focused on <span className="font-bold text-zinc-200">AI-powered products, digital innovation, and monetization</span> across enterprise and consumer businesses.
                   </p>
                   <p>
-                    I bridge <span className="font-bold text-zinc-200">technology, product, data, and commercial strategy</span> to turn complex business challenges into customer-centric products and measurable outcomes.
+                    I bridge <span className="font-bold text-zinc-200">product strategy, data, technology, and commercial innovation</span> to build intelligent products, scalable platforms, and new revenue opportunities.
                   </p>
                   <p>
-                    <span className="font-bold text-zinc-200">AI • E-commerce • Product Innovation • Pricing Strategy</span>
+                    <span className="font-bold text-zinc-200">Product Management • Digital & Data Products • Monetization Strategy • Agentic AI</span>
                   </p>
                 </div>
 
@@ -314,14 +316,14 @@ function Index() {
               icon={Briefcase}
               prefix="01 — Timeline"
               title="Career Journey"
-              description="A chronological deep-dive into my professional path — from software engineering roots to executive leadership across global industries and complex transformations."
+              description="Explore my path through product management leadership, enterprise digital transformation, and digital and data product strategy — connecting pricing and monetization with business growth and commercial impact."
             />
             <ExploreCard
               to="/product-lab"
               icon={FlaskConical}
               prefix="02 — Showcase"
               title="Portfolio — Product Lab"
-              description="A curated showcase of product innovations, AI-driven solutions, and digital transformation initiatives that have delivered measurable business value."
+              description="Explore live pricing, experimentation, and digital product prototypes, alongside my focus on Agentic AI, intelligent workflows, and data innovation."
             />
           </div>
         </div>

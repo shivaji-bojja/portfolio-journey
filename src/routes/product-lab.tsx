@@ -31,6 +31,8 @@ export const Route = createFileRoute("/product-lab")({
           "Live product experiments and data-driven sandbox showcasing AI, pricing, and product innovation.",
       },
       { property: "og:url", content: "https://shivajibojja.com/product-lab" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://shivajibojja.com/product-lab" }],
     scripts: [
@@ -129,12 +131,13 @@ function ProductLab() {
               aria-hidden="true"
             />
             <p className="mt-8 max-w-2xl font-body text-base md:text-lg leading-[1.8] text-slate-300">
-              A curated space showcasing how hands-on software and data
-              engineering roots seamlessly transition into scalable AI
-              strategies. Explore live product experiments, data pipelines,
-              predictive price optimization models, and interactive
-              e-commerce frameworks designed to translate complex data into
-              measurable business value.
+              A curated space for digital products, data innovation, and monetization
+              experiments. Explore the live pricing, A/B testing, and e-commerce
+              prototypes below.
+            </p>
+            <p className="mt-4 max-w-2xl font-body text-base md:text-lg leading-[1.8] text-slate-300">
+              My exploration focus: Agentic AI and multi-agent systems, AI-powered
+              product prototypes, RAG and Agentic RAG, and intelligent workflow automation.
             </p>
           </motion.div>
         </div>
