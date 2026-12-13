@@ -8,10 +8,14 @@ import {
   Check,
   DollarSign,
   Percent,
-  Star,
   TrendingUp,
   Users,
 } from "lucide-react";
+import {
+  getRecommendationLink,
+  recommendations,
+  type Recommendation,
+} from "@/data/recommendations";
 
 const GOLD = "#D9A74A";
 
@@ -86,11 +90,11 @@ const showcases: Showcase[] = [
   {
     id: "grid",
     index: "LAB_03",
-    title: "Affiliate Referral Grid",
+    title: "The Builder's Bookshelf",
     description:
-      "A curated e-commerce surface demonstrating omni-channel product cards, performance metrics, and referral economics for partner monetization.",
-    stack: ["E-commerce", "Omni-channel", "Affiliate", "UI Systems"],
-    cta: "View Showcase",
+      "A curated reading list on AI, data, and ML engineering — practical books that shape how I build pricing, ML, and agentic AI systems.",
+    stack: ["AI Reliability", "Agentic AI", "Data Engineering", "Deep Learning"],
+    cta: "Explore Books",
     anchor: "#grid",
   },
 ];
@@ -173,14 +177,29 @@ function ProductLab() {
         <ABTestingFramework />
       </ExperimentSection>
 
-      <ExperimentSection
-        id="grid"
-        index="LAB_03"
-        title="Affiliate Referral Grid"
-        subtitle="Curated e-commerce partnerships with performance metrics"
-      >
-        <ReferralGrid />
-      </ExperimentSection>
+      <section id="grid" className="relative border-t border-white/5 scroll-mt-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 py-16 lg:py-20">
+          <div className="mb-10 max-w-3xl">
+            <p
+              className="font-body text-[11px] font-semibold uppercase tracking-[0.25em]"
+              style={{ color: GOLD }}
+            >
+              LAB_03 · READING LIST
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-white sm:text-4xl">
+              The Builder's Bookshelf
+            </h2>
+            <p className="mt-3 font-body text-[15px] leading-[1.75] text-slate-300">
+              Books on AI, data, and ML engineering that shape how I build. Curated from Manning.
+            </p>
+            <p className="mt-4 font-body text-[15px] leading-[1.75] text-slate-300">
+              I read these while building pricing, ML, and agentic AI systems. If one helps you,
+              buying through my link supports this site at no extra cost to you.
+            </p>
+          </div>
+          <ReadingList />
+        </div>
+      </section>
 
       {/* FOOTER NAV */}
       <section className="relative border-t border-white/5">
@@ -577,72 +596,96 @@ function MiniStat({ icon, label, value }: { icon: React.ReactNode; label: string
   );
 }
 
-/* ---------------- Affiliate Referral Grid ---------------- */
-function ReferralGrid() {
-  const products = [
-    { name: "Monetizing Innovation", category: "Book", price: "$24", rating: 4.7, reviews: 1240, commission: "10%", image: "📘", tag: "Pricing Essential" },
-    { name: "Figma Professional", category: "Design Tool", price: "$15/mo", rating: 4.8, reviews: 8900, commission: "$10", image: "🎨", tag: "Top Rated" },
-    { name: "Notion Team Plan", category: "Productivity", price: "$10/mo", rating: 4.7, reviews: 15200, commission: "$8", image: "🗂️", tag: "Best Seller" },
-    { name: "Linear Standard", category: "Project Mgmt", price: "$8/mo", rating: 4.9, reviews: 3400, commission: "$6", image: "📈", tag: null },
-    { name: "Amplitude Analytics", category: "Analytics", price: "Custom", rating: 4.6, reviews: 2100, commission: "12%", image: "📊", tag: null },
-    { name: "The Lean Startup", category: "Book", price: "$18", rating: 4.6, reviews: 6400, commission: "10%", image: "📕", tag: "Classic" },
-  ];
+/* ---------------- Curated Reading List ---------------- */
+function ReadingList() {
+  const activeRecommendations = recommendations.filter((item) => item.active);
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {products.map((p, i) => (
-        <motion.div
-          key={p.name}
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: i * 0.06 }}
-          whileHover={{ y: -4 }}
-          className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] transition-colors hover:border-[#D9A74A]/40"
-        >
-          <div className="flex h-32 items-center justify-center border-b border-white/5 bg-white/[0.02] text-5xl">
-            {p.image}
-          </div>
-          <div className="flex flex-1 flex-col p-5">
-            <div className="flex items-center justify-between">
-              <span className="rounded-full border border-white/15 bg-white/[0.03] px-2 py-0.5 font-body text-[11px] text-slate-300">
-                {p.category}
-              </span>
-              {p.tag && (
-                <span
-                  className="rounded-full px-2 py-0.5 font-body text-[11px] font-medium"
-                  style={{ color: GOLD, backgroundColor: "rgba(217,167,74,0.1)" }}
-                >
-                  {p.tag}
-                </span>
-              )}
-            </div>
-            <h2 className="mt-3 font-display text-lg font-medium text-white transition-colors group-hover:text-[#D9A74A]">
-              {p.name}
-            </h2>
-            <div className="mt-2 flex items-center gap-1">
-              <Star className="h-3.5 w-3.5" style={{ color: GOLD, fill: GOLD }} />
-              <span className="font-body text-sm font-medium text-white">{p.rating}</span>
-              <span className="font-body text-xs text-slate-500">({p.reviews.toLocaleString()})</span>
-            </div>
-            <div className="mt-4 flex items-center justify-between">
-              <span className="font-display text-xl font-medium text-white">{p.price}</span>
-              <span
-                className="rounded-full px-2.5 py-1 font-body text-[11px] font-medium"
-                style={{ color: GOLD, backgroundColor: "rgba(217,167,74,0.08)" }}
-              >
-                {p.commission} commission
-              </span>
-            </div>
-            <button
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md border border-white/15 bg-white/[0.03] px-4 py-2.5 font-body text-sm font-medium text-white transition-colors hover:border-[#D9A74A]/40 hover:text-[#D9A74A]"
+    <>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {activeRecommendations.map((item, index) => (
+          <RecommendationCard key={item.id} item={item} index={index} />
+        ))}
+      </div>
+      <p className="mt-8 font-body text-[13px] leading-relaxed text-slate-400">
+        Affiliate disclosure: I may earn a commission on purchases made through these links,
+        at no extra cost to you. I only list books I'd recommend.
+      </p>
+      <p className="mt-2 font-body text-[13px] leading-relaxed text-slate-400">
+        More partners and categories coming soon.
+      </p>
+    </>
+  );
+}
+
+function RecommendationCard({ item, index }: { item: Recommendation; index: number }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4, delay: index * 0.06 }}
+      whileHover={{ y: -4 }}
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] transition-colors hover:border-[#D9A74A]/40"
+    >
+      <div className="relative flex h-48 flex-col justify-between overflow-hidden border-b border-white/5 bg-[#0B0F19] p-5">
+        {item.coverImage ? (
+          <img
+            src={item.coverImage}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <>
+            <span
+              className="font-body text-[11px] font-semibold uppercase tracking-[0.2em]"
+              style={{ color: GOLD }}
             >
-              View Case Study <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </motion.div>
-      ))}
-    </div>
+              {item.category}
+            </span>
+            <p className="font-display text-2xl font-medium leading-snug text-white">
+              {item.title}
+            </p>
+          </>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center justify-between gap-3">
+          <span className="rounded-full border border-white/15 bg-white/[0.03] px-2.5 py-1 font-body text-[11px] font-medium text-slate-300">
+            {item.category}
+          </span>
+          <span className="font-body text-[13px] font-medium text-slate-300">
+            {item.partner === "manning" ? "Manning" : item.partner}
+          </span>
+        </div>
+        <h3 className="mt-4 font-display text-xl font-medium leading-snug text-white transition-colors group-hover:text-[#D9A74A]">
+          {item.title}
+        </h3>
+        <p className="mt-2 font-body text-[15px] leading-relaxed text-slate-400">
+          {item.author}
+        </p>
+        <p className="mt-5 font-body text-[15px] leading-[1.7] text-slate-300">
+          <span className="font-semibold text-slate-200">Best for:</span> {item.bestFor}
+        </p>
+        {item.whyIRecommend && (
+          <p className="mt-4 font-body text-[15px] italic leading-[1.7] text-slate-300">
+            <span className="not-italic font-semibold text-slate-200">Why I recommend it:</span>{" "}
+            {item.whyIRecommend}
+          </p>
+        )}
+        <div className="mt-auto pt-6">
+          <a
+            href={getRecommendationLink(item)}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            aria-label={`View ${item.title} on Manning (opens in a new tab)`}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-white/15 bg-white/[0.03] px-4 py-2.5 font-body text-[15px] font-medium text-white transition-colors hover:border-[#D9A74A]/40 hover:text-[#D9A74A]"
+          >
+            View on Manning <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </motion.article>
   );
 }
 
