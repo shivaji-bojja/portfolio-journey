@@ -38,6 +38,8 @@ export const Route = createFileRoute("/executive-journey")({
           "From engineering foundations to executive product and pricing leadership across Retail, Telecom, and Financial Services.",
       },
       { property: "og:url", content: "https://shivajibojja.com/executive-journey" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://shivajibojja.com/executive-journey" }],
     scripts: [
@@ -74,10 +76,30 @@ type Milestone = {
   tags: string[];
   category: Category;
   icon: React.ComponentType<{ className?: string; size?: number }>;
-  position: "top" | "bottom";
 };
 
 const milestones: Milestone[] = [
+  {
+    id: "att-solution-architect",
+    period: "2026–Present",
+    title: "Lead Solution Architect - Strategic Pricing",
+    org: "AT&T",
+    location: "Plano, TX",
+    bullets: [],
+    tags: [],
+    category: "Leadership & Pricing",
+    icon: Briefcase,
+  },
+  {
+    id: "att-leadership-championship",
+    period: "2026",
+    title: "Leadership Championship Pgm",
+    org: "AT&T",
+    bullets: [],
+    tags: [],
+    category: "Education",
+    icon: Award,
+  },
   {
     id: "att-pricing",
     period: "2023 — PRESENT",
@@ -90,7 +112,6 @@ const milestones: Milestone[] = [
     tags: ["Price Optimization", "AI Decisioning", "Databricks"],
     category: "Leadership & Pricing",
     icon: TrendingUp,
-    position: "top",
   },
   {
     id: "mai",
@@ -103,7 +124,6 @@ const milestones: Milestone[] = [
     tags: ["AI Strategy", "Generative AI"],
     category: "Education",
     icon: GraduationCap,
-    position: "bottom",
   },
   {
     id: "att-lpm",
@@ -117,12 +137,11 @@ const milestones: Milestone[] = [
     tags: ["Order Management", "Microservices", "Product Leadership"],
     category: "Leadership & Pricing",
     icon: Briefcase,
-    position: "top",
   },
   {
     id: "mdp",
     period: "2021",
-    title: "MDP — Management Development Program",
+    title: "MDP (Mgmt Dev Pgm)",
     org: "AT&T",
     bullets: [
       "Selected for AT&T's premier corporate leadership track focusing on strategic executive alignment.",
@@ -130,7 +149,6 @@ const milestones: Milestone[] = [
     tags: ["Executive Leadership", "Strategy"],
     category: "Education",
     icon: Award,
-    position: "bottom",
   },
   {
     id: "kohls",
@@ -144,7 +162,6 @@ const milestones: Milestone[] = [
     tags: ["Digital Retail", "Mobile POS", "Agile"],
     category: "Leadership & Pricing",
     icon: ShoppingBag,
-    position: "top",
   },
   {
     id: "mba",
@@ -158,7 +175,6 @@ const milestones: Milestone[] = [
     tags: ["Executive Management", "Strategy"],
     category: "Education",
     icon: GraduationCap,
-    position: "bottom",
   },
   {
     id: "bestbuy",
@@ -172,7 +188,6 @@ const milestones: Milestone[] = [
     tags: ["eCommerce", "Omnichannel", "Analytics"],
     category: "Leadership & Pricing",
     icon: Store,
-    position: "top",
   },
   {
     id: "mca",
@@ -186,7 +201,6 @@ const milestones: Milestone[] = [
     tags: ["Computer Science", "Software Systems"],
     category: "Education",
     icon: GraduationCap,
-    position: "bottom",
   },
 ];
 
@@ -195,7 +209,6 @@ type FoundationRole = {
   org: string;
   bullet: string;
   icon: React.ComponentType<{ className?: string; size?: number }>;
-  position: "top" | "bottom";
 };
 
 const foundations: FoundationRole[] = [
@@ -205,7 +218,6 @@ const foundations: FoundationRole[] = [
     bullet:
       "Gathered business requirements and translated workflow logic for financial system integrations.",
     icon: LineChart,
-    position: "bottom",
   },
   {
     title: "IT Business Consultant",
@@ -213,7 +225,6 @@ const foundations: FoundationRole[] = [
     bullet:
       "Managed core platform alignment, financial workflows, and compliance-driven technical architecture mapping.",
     icon: Building2,
-    position: "top",
   },
   {
     title: "Senior Software Engineer",
@@ -221,7 +232,6 @@ const foundations: FoundationRole[] = [
     bullet:
       "Developed core transactional database algorithms and engineered backend logic for financial software systems.",
     icon: Landmark,
-    position: "bottom",
   },
   {
     title: "IT Consultant",
@@ -229,7 +239,6 @@ const foundations: FoundationRole[] = [
     bullet:
       "Handled systems stabilization, platform configurations, and technical framework deployments.",
     icon: Pill,
-    position: "top",
   },
   {
     title: "Software Engineer",
@@ -237,7 +246,6 @@ const foundations: FoundationRole[] = [
     bullet:
       "Maintained legacy codebases, executed data migrations, and engineered custom database scripts.",
     icon: Cpu,
-    position: "bottom",
   },
 ];
 
@@ -481,7 +489,7 @@ function HorizontalNode({
   index: number;
   dimmed: boolean;
 }) {
-  const onTop = m.position === "top";
+  const onTop = m.category !== "Education";
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -686,7 +694,7 @@ function FoundationMiniNode({
   index: number;
   dimmed: boolean;
 }) {
-  const onTop = role.position === "top";
+  const onTop = true; // Foundation roles are experience, never education/programs.
   return (
     <motion.div
       initial={{ opacity: 0, y: 12, scale: 0.96 }}
