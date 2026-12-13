@@ -15,7 +15,7 @@ import type { FileRouteTypes } from "@/routeTree.gen";
 
 //const CHATBOT_VISIBLE_HEIGHT = 640;
 //const GRADIO_FOOTER_CLIP = 48;
-import headshot from "@/assets/shivaji-headshot.jpg";
+import headshot from "@/assets/shivaji-office-portrait.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -216,11 +216,14 @@ function Index() {
                 />
                 <div className="relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-[#121215] p-3 shadow-[0_30px_80px_-20px_rgba(217,167,74,0.35)]">
                   <img
-                    src={headshot}
+                    src={headshot.url}
                     alt="Shivaji Bojja headshot"
                     loading="eager"
+                    fetchPriority="high"
+                    width={1122}
+                    height={1402}
                     decoding="async"
-                    className="w-full h-[300px] sm:h-[340px] object-cover rounded-xl"
+                    className="w-full h-[300px] sm:h-[340px] object-cover object-[50%_25%] rounded-xl"
                   />
                 </div>
               </motion.div>
