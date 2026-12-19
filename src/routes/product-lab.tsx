@@ -16,24 +16,25 @@ import { MANNING_SLUG } from "@/data/bookLinks";
 
 const GOLD = "#D9A74A";
 
+const BOOKSHELF_DESCRIPTION =
+  "Books on AI, data, and ML engineering that shape how I build pricing, ML, and agentic AI systems, curated from Manning. Affiliate links support this site at no extra cost to you.";
+
 export const Route = createFileRoute("/product-lab")({
   head: () => ({
     meta: [
-      { title: "Product Lab — Portfolio & Sandbox" },
-      {
-        name: "description",
-        content:
-          "A curated sandbox of live product experiments — Van Westendorp pricing, A/B testing frameworks, and e-commerce mechanics.",
-      },
-      { property: "og:title", content: "Product Lab — Portfolio & Sandbox" },
-      {
-        property: "og:description",
-        content:
-          "Live product experiments and data-driven sandbox showcasing AI, pricing, and product innovation.",
-      },
-      { property: "og:url", content: "https://shivajibojja.com/product-lab" },
+      { title: "The Builder's Bookshelf — AI, Data & ML Books I Recommend | Shivaji Bojja" },
+      { name: "description", content: BOOKSHELF_DESCRIPTION },
+      { property: "og:title", content: "The Builder's Bookshelf — AI, Data & ML Books I Recommend" },
+      { property: "og:description", content: BOOKSHELF_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://shivajibojja.com/product-lab" },
+      { property: "og:image", content: "https://shivajibojja.com/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "627" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "The Builder's Bookshelf — AI, Data & ML Books I Recommend" },
+      { name: "twitter:description", content: BOOKSHELF_DESCRIPTION },
+      { name: "twitter:image", content: "https://shivajibojja.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://shivajibojja.com/product-lab" }],
     scripts: [
