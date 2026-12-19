@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExecutiveJourneyRouteImport } from './routes/executive-journey'
 import { Route as ProductLabRouteImport } from './routes/product-lab'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as GoSlugRouteImport } from './routes/go.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GoSlugRoute = GoSlugRouteImport.update({
+  id: '/go/$slug',
+  path: '/go/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/executive-journey': typeof ExecutiveJourneyRoute
   '/product-lab': typeof ProductLabRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/go/$slug': typeof GoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/executive-journey': typeof ExecutiveJourneyRoute
   '/product-lab': typeof ProductLabRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/go/$slug': typeof GoSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,21 @@ export interface FileRoutesById {
   '/executive-journey': typeof ExecutiveJourneyRoute
   '/product-lab': typeof ProductLabRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/go/$slug': typeof GoSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/executive-journey' | '/product-lab' | '/sitemap.xml'
+  fullPaths:
+    '/' | '/executive-journey' | '/product-lab' | '/sitemap.xml' | '/go/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/executive-journey' | '/product-lab' | '/sitemap.xml'
-  id: '__root__' | '/' | '/executive-journey' | '/product-lab' | '/sitemap.xml'
+  to: '/' | '/executive-journey' | '/product-lab' | '/sitemap.xml' | '/go/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/executive-journey'
+    | '/product-lab'
+    | '/sitemap.xml'
+    | '/go/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +83,7 @@ export interface RootRouteChildren {
   ExecutiveJourneyRoute: typeof ExecutiveJourneyRoute
   ProductLabRoute: typeof ProductLabRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  GoSlugRoute: typeof GoSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +116,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/go/$slug': {
+      id: '/go/$slug'
+      path: '/go/$slug'
+      fullPath: '/go/$slug'
+      preLoaderRoute: typeof GoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +131,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExecutiveJourneyRoute: ExecutiveJourneyRoute,
   ProductLabRoute: ProductLabRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  GoSlugRoute: GoSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

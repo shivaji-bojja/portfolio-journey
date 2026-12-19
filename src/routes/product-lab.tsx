@@ -11,11 +11,8 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import {
-  getRecommendationLink,
-  recommendations,
-  type Recommendation,
-} from "@/data/recommendations";
+import { recommendations, type Recommendation } from "@/data/recommendations";
+import { MANNING_SLUG } from "@/data/bookLinks";
 
 const GOLD = "#D9A74A";
 
@@ -190,7 +187,8 @@ function ProductLab() {
               The Builder's Bookshelf
             </h2>
             <p className="mt-3 font-body text-[15px] leading-[1.75] text-slate-300">
-              Books on AI, data, and ML engineering that shape how I build. Curated from Manning.
+              Books on AI, data, and ML engineering that shape how I build. Curated from Manning{" "}
+              <span className="text-slate-400">(affiliate links)</span>.
             </p>
             <p className="mt-4 font-body text-[15px] leading-[1.75] text-slate-300">
               I read these while building pricing, ML, and agentic AI systems. If one helps you,
@@ -607,6 +605,17 @@ function ReadingList() {
           <RecommendationCard key={item.id} item={item} index={index} />
         ))}
       </div>
+      <p className="mt-6">
+        <Link
+          to="/go/$slug"
+          params={{ slug: MANNING_SLUG }}
+          target="_blank"
+          rel="sponsored noopener"
+          className="font-body text-sm font-medium text-[#D9A74A] transition-opacity hover:opacity-80"
+        >
+          Browse all Manning books →
+        </Link>
+      </p>
       <p className="mt-8 font-body text-[13px] leading-relaxed text-slate-400">
         Affiliate disclosure: I may earn a commission on purchases made through these links,
         at no extra cost to you. I only list books I'd recommend.
@@ -674,15 +683,16 @@ function RecommendationCard({ item, index }: { item: Recommendation; index: numb
           </p>
         )}
         <div className="mt-auto pt-6">
-          <a
-            href={getRecommendationLink(item)}
+          <Link
+            to="/go/$slug"
+            params={{ slug: item.id }}
             target="_blank"
-            rel="noopener noreferrer sponsored"
+            rel="sponsored noopener"
             aria-label={`View ${item.title} on Manning (opens in a new tab)`}
             className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-white/15 bg-white/[0.03] px-4 py-2.5 font-body text-[15px] font-medium text-white transition-colors hover:border-[#D9A74A]/40 hover:text-[#D9A74A]"
           >
             View on Manning <span aria-hidden="true">→</span>
-          </a>
+          </Link>
         </div>
       </div>
     </motion.article>

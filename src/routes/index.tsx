@@ -179,6 +179,13 @@ function Index() {
                 </Link>
                 <Link
                   to="/product-lab"
+                  hash="grid"
+                  className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-6 py-3 font-body text-base font-semibold text-zinc-950 transition-all hover:bg-amber-600 hover:shadow-[0_10px_30px_-10px_rgba(217,167,74,0.6)]"
+                >
+                  The Builder's Bookshelf <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/product-lab"
                   className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-transparent px-6 py-3 font-body text-base font-medium text-slate-300 transition-colors hover:border-amber-500/60 hover:text-amber-500"
                 >
                   Enter the Lab <ArrowRight className="h-4 w-4" />
